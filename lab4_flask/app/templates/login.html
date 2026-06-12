@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Вход{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Вход</h1>
+<form method="post" class="card card-body col-lg-6">
+    <div class="mb-3">
+        <label for="login" class="form-label">Логин</label>
+        <input type="text" class="form-control" id="login" name="login" required>
+    </div>
+    <div class="mb-3">
+        <label for="password" class="form-label">Пароль</label>
+        <input type="password" class="form-control" id="password" name="password" required>
+    </div>
+    <button type="submit" class="btn btn-primary">Войти</button>
+</form>
+<p class="text-muted mt-3">Тестовый пользователь: <code>user</code> / <code>qwerty</code></p>
+{% endblock %}

@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% from 'macros.html' import user_form %}
+{% block title %}Создание пользователя{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Создание пользователя</h1>
+<form method="post" class="card card-body col-lg-7" novalidate>
+    {{ user_form(form, roles, errors, show_login_password=True) }}
+</form>
+{% endblock %}

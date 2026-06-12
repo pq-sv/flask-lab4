@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Просмотр пользователя{% endblock %}
+{% block content %}
+<h1 class="h3 mb-4">Просмотр пользователя</h1>
+<table class="table table-bordered col-lg-8">
+    <tbody>
+        <tr><th>Идентификатор</th><td>{{ user.id }}</td></tr>
+        <tr><th>Логин</th><td>{{ user.login }}</td></tr>
+        <tr><th>Фамилия</th><td>{{ user.last_name or '—' }}</td></tr>
+        <tr><th>Имя</th><td>{{ user.first_name }}</td></tr>
+        <tr><th>Отчество</th><td>{{ user.middle_name or '—' }}</td></tr>
+        <tr><th>Роль</th><td>{{ user.role_name or 'Без роли' }}</td></tr>
+        <tr><th>Дата создания</th><td>{{ user.created_at }}</td></tr>
+    </tbody>
+</table>
+<a class="btn btn-secondary" href="{{ url_for('index') }}">Назад</a>
+{% endblock %}

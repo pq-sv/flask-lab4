@@ -1,0 +1,41 @@
+{% macro input_field(name, label, form, errors, type='text') %}
+    <div class="mb-3">
+        <label for="{{ name }}" class="form-label">{{ label }}</label>
+        <input
+            type="{{ type }}"
+            class="form-control {% if errors.get(name) %}is-invalid{% endif %}"
+            id="{{ name }}"
+            name="{{ name }}"
+            value="{{ form.get(name, '') if type != 'password' else '' }}">
+        {% if errors.get(name) %}
+            <div class="invalid-feedback">{{ errors[name] }}</div>
+        {% endif %}
+    </div>
+{% endmacro %}
+
+{% macro user_form(form, roles, errors, show_login_password=True) %}
+    {% if show_login_password %}
+        {{ input_field('login', 'Логин', form, errors) }}
+        {{ input_field('password', 'Пароль', form, errors, 'password') }}
+    {% endif %}
+
+    {{ input_field('last_name', 'Фамилия', form, errors) }}
+    {{ input_field('first_name', 'Имя', form, errors) }}
+    {{ input_field('middle_name', 'Отчество', form, errors) }}
+
+    <div class="mb-3">
+        <label for="role_id" class="form-label">Роль</label>
+        <select class="form-select {% if errors.get('role_id') %}is-invalid{% endif %}" id="role_id" name="role_id">
+            <option value="" {% if not form.get('role_id') %}selected{% endif %}>Без роли</option>
+            {% for role in roles %}
+                <option value="{{ role.id }}" {% if form.get('role_id')|string == role.id|string %}selected{% endif %}>{{ role.name }}</option>
+            {% endfor %}
+        </select>
+        {% if errors.get('role_id') %}
+            <div class="invalid-feedback">{{ errors.role_id }}</div>
+        {% endif %}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Сохранить</button>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Отмена</a>
+{% endmacro %}
